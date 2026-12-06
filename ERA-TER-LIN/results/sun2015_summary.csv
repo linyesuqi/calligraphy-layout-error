@@ -1,0 +1,3 @@
+prediction,train E_g,test E_g,test E_g <= V_h
+best network on training,3.26,26.95,63%
+average of the networks,2.03,20.27,75%
