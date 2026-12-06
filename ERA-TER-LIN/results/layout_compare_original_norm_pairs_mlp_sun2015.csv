@@ -1,5 +1,0 @@
-model,features,mae,diff_vs_A,diff_se,folds_better,verdict
-mlp_sun2015,A,17.26,0.0,0.0,0,baseline
-mlp_sun2015,A+err,16.55,-0.72,0.15,9,helps
-mlp_sun2015,B,17.09,-0.18,0.12,7,no clear difference
-mlp_sun2015,C,16.68,-0.58,0.23,8,helps

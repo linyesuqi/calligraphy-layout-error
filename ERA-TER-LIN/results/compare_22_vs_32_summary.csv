@@ -1,2 +1,0 @@
-model,seeds,mae_22,mae_32,diff,diff_se,folds_better,verdict
-tabnet,3,16.44,16.2,-0.23,0.22,5,no clear difference
