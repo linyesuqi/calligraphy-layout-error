@@ -35,7 +35,7 @@ SETTINGS = {
     "DIAGNOSTIC: early stop on test":  (dict(max_epochs=200), "test"),
 }
 
-df, X, y = load_dataset()
+df, X, y = load_dataset(exclude_duplicates=False)   # all 990 released images, as in the 2025 paper
 X_train, X_test, y_train, y_test = split_paper(X, y)
 print(f"training: {len(X_train)} images, test: {len(X_test)} images | paper: TabNet MAE {PAPER_MAE}\n")
 

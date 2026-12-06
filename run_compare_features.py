@@ -25,7 +25,8 @@ MODELS = {
 SEED_PARAM = {"tabnet": "seed"}   # name of the seed in each model
 FEATURE_SETS = {"22 features": config.FEATURES_2015, "32 features": config.FEATURES_2025}
 
-data = {name: load_dataset(cols) for name, cols in FEATURE_SETS.items()}
+# all 990 released images, duplicates included, as in the 2025 paper
+data = {name: load_dataset(cols, exclude_duplicates=False) for name, cols in FEATURE_SETS.items()}
 # the two datasets must contain the same images in the same order, so that the folds are the same
 assert (data["22 features"][0]["imageID"].values == data["32 features"][0]["imageID"].values).all()
 assert (data["22 features"][0]["charName"].values == data["32 features"][0]["charName"].values).all()

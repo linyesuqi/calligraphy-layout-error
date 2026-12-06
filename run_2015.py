@@ -44,7 +44,8 @@ PAPER = pd.DataFrame({
 })
 
 # data
-df, X, y = load_dataset(config.FEATURES_2015)   # Net_g of 2015: always the 22 global features
+df, X, y = load_dataset(config.FEATURES_2015,   # Net_g of 2015: always the 22 global features
+                        exclude_duplicates=False)  # all 990 released images, as in the paper
 df = df.merge(load_vote_proportions(), on="charID", how="left")
 features = list(X.columns)                       # f1 ... f22
 targets = ["p_good", "p_medium", "p_bad"]        # what the network learns
