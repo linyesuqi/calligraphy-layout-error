@@ -1,0 +1,10 @@
+setting,mae_mean,mae_std,seed_0,seed_1,seed_2
+ours (paper + library defaults),16.54,1.25,16.2,18.21,15.22
+50 epochs,17.3,0.82,17.59,18.12,16.18
+200 epochs,17.18,1.21,17.72,15.5,18.32
+300 epochs,18.41,0.53,17.7,18.97,18.58
+20% hidden in pre-training,16.52,0.48,17.19,16.25,16.11
+80% hidden in pre-training,15.76,0.7,15.06,15.49,16.72
+no pre-training,16.29,0.79,16.87,16.82,15.17
+early stopping on validation,17.27,0.64,16.38,17.61,17.83
+DIAGNOSTIC: early stop on test,16.82,1.08,15.79,18.31,16.35
