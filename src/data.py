@@ -38,13 +38,16 @@ def load_layout(path=None):
     return df
 
 
-def load_dataset(feature_cols=None, only_layout_images=False, layout_path=None):
+def load_dataset(feature_cols=None, only_layout_images=False, layout_path=None, exclude_duplicates=True):
     """Merge features and scores, and return (df, X, y).
     feature_cols: the features to use; by default config.FEATURE_COLS (22 or 32 features).
     only_layout_images: keep only the images that have the layout features (the multi-component
         characters already decomposed), even if feature_cols has no lay_* column. Use it to compare
         models with and without the layout features on THE SAME images.
-    layout_path: which layout CSV to use; by default config.FEATURES_LAYOUT_FILE."""
+    layout_path: which layout CSV to use; by default config.FEATURES_LAYOUT_FILE.
+    exclude_duplicates: drop the duplicated images of config.EXCLUDED_IMAGES (default). The
+        reproductions of the two papers (run_2015.py, run_compare_features.py,
+        run_tabnet_settings.py) set it to False, to use all 990 released images as the papers do."""
     if feature_cols is None:
         feature_cols = config.FEATURE_COLS
     scores = load_scores()
@@ -64,7 +67,7 @@ def load_dataset(feature_cols=None, only_layout_images=False, layout_path=None):
     df = features.merge(scores, on=["charName", "imageID"])
 
     # drop the images listed in config.EXCLUDED_IMAGES (e.g. the duplicate of GB104)
-    excluded = set(config.EXCLUDED_IMAGES)
+    excluded = set(config.EXCLUDED_IMAGES) if exclude_duplicates else set()
     keep = [(c, i) not in excluded for c, i in zip(df["charName"], df["imageID"])]
     if not all(keep):
         print(f"Excluded {len(keep) - sum(keep)} images (config.EXCLUDED_IMAGES)")
